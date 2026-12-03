@@ -146,7 +146,7 @@ function ToastCard({ toast, dismissLabel, onDismiss }: ToastCardProps) {
       onBlur={handleBlur}
       className={cx(
         'pointer-events-auto flex items-start gap-3 rounded-card border border-l-4 border-line-200',
-        'bg-surface-1 py-2 pr-2 pl-4 text-ink-900 shadow-lg motion-safe:animate-toast-in',
+        'bg-surface-1 py-2 pr-2 pl-4 text-ink-900 shadow-clay motion-safe:animate-toast-in',
         TONE_BORDER[toast.tone],
       )}
     >

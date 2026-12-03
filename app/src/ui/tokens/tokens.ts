@@ -76,4 +76,12 @@ export const CONTRAST_PAIRS: readonly (readonly [string, string, number, string]
   ['success-600', 'surface-1', NON_TEXT, 'success icon'],
   ['warning-600', 'surface-1', NON_TEXT, 'warning icon'],
   ['error-600', 'surface-1', NON_TEXT, 'error icon'],
+  // Claymorphism attention cards (Callout): title and body on soft tints.
+  ['ink-900', 'sun-100', TEXT, 'tip callout title'],
+  ['ink-600', 'sun-100', TEXT, 'tip callout body'],
+  ['ink-900', 'mint-100', TEXT, 'achievement callout title'],
+  ['ink-600', 'mint-100', TEXT, 'achievement callout body'],
+  ['ink-900', 'coral-100', TEXT, 'pending callout title'],
+  ['ink-600', 'coral-100', TEXT, 'pending callout body'],
+  ['primary-600', 'primary-50', TEXT, 'link inside a secure callout'],
 ];

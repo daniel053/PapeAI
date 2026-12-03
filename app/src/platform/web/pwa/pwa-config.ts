@@ -6,7 +6,7 @@ import type { VitePWAOptions } from 'vite-plugin-pwa';
 /** --color-primary-600 in src/ui/styles.css. */
 export const THEME_COLOR = '#2f4ae0';
 /** --color-surface-0 in src/ui/styles.css. */
-export const BACKGROUND_COLOR = '#ffffff';
+export const BACKGROUND_COLOR = '#f7f3ec';
 
 /**
  * The service worker precaches only the static files of the build. There is

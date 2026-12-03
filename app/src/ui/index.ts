@@ -8,6 +8,9 @@ export {
   type ButtonVariant,
 } from './Button';
 export { Card, type CardProps } from './Card';
+export { Callout, type CalloutProps, type CalloutTone } from './clay/Callout';
+export { ClayIcon, type ClayIconName, type ClayIconProps } from './clay/ClayIcon';
+export { ClayMedia, type ClayAssetPath, type ClayMediaProps } from './clay/ClayMedia';
 export { cx } from './cx';
 export { Dialog, type DialogProps } from './Dialog';
 export * from './icons';

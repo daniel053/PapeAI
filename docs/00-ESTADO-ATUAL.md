@@ -3,7 +3,7 @@
 > **Arquivo vivo.** A IA lê este arquivo primeiro em toda sessão e o atualiza no fim.
 > É a fonte de verdade sobre "onde estamos" — nunca a memória da conversa.
 
-**Última atualização:** 2026-11-28 — Sessão 04
+**Última atualização:** 2026-12-03 — Sessão 05
 
 ## Onde estamos
 - **Fase atual:** F01 — Esqueleto web, design system e segurança base
@@ -11,11 +11,17 @@
   - App: https://papeai-app.danielmessias053.workers.dev
   - Site: https://papeai-site.danielmessias053.workers.dev
 - **Próximo passo (dono), nesta ordem:**
-  1. Instalar o app no celular e seguir o roteiro do relatório do portão.
+  1. Ver o novo visual Claymorphism (sessão 05, roteiro abaixo) e, se gostar, autorizar commit/PR. Depois instalar o app no celular e seguir o roteiro do relatório do portão.
   2. Decidir: autorizar o scanner público de cabeçalhos (envia a URL a um serviço externo), rodar o `/security-review`, trocar ou não o subdomínio `danielmessias053`.
   3. Decidir (herdado): Playwright + axe, `pnpm hooks:install`, hook SEG-17, prazo de 7 dias do `SECURITY.md`, direção do logo (A/B/C), regras de merge (só squash + apagar branch) e Dependabot security updates.
   4. Responder ao portão: "aprovado F01", "aprovado com ressalvas F01: …" ou "reprovado: …".
 - **Próximo passo (IA):** tratar o que o dono decidir no portão; ao aprovar, registrar a aprovação e abrir a F02.
+
+### Roteiro rápido para o dono (sessão 05 — visual Claymorphism)
+1. `pnpm dev` e abrir `http://localhost:5173`: card herói com o sagui de massinha e dois pontos de atenção (chave no aparelho, versão em construção).
+2. `/configuracoes`: cards com ícone clay (balão e paleta). Trocar o tema para Escuro e conferir.
+3. `/dev/componentes`: seções "Pontos de atenção" (4 tipos) e "Ícones clay" (6 ícones). Tocar num botão e ver ele afundar.
+4. ⚠️ O Node ativo no seu PowerShell estava na versão 11 (`nvm list` mostra `* 11.15.0`). Rode `nvm use 26.13.1` antes do `pnpm`.
 
 ### Roteiro rápido para o dono (sessão 03)
 1. `pnpm install` (só na primeira vez) e depois `pnpm dev`.
@@ -66,6 +72,7 @@ Legenda: ⏳ não iniciada · 🚧 em andamento · 🔎 em revisão (portão) ·
 | 0010 | Maioridade só nos Termos (sem perguntar idade) | ✅ Aceita com ajuste |
 | 0011 | Dados sensíveis ficam no aparelho por padrão | ✅ Aceita |
 | 0012 | Componentes de interface nativos, sem shadcn/Radix | ✅ Aceita (F01) |
+| 0013 | Linguagem visual Claymorphism escolar (cards e ícones de massinha) | ✅ Aceita (F01) |
 
 ## Perguntas que bloqueiam o portão F00
 ✅ Respondidas: Q-01 (PapeAI), Q-02 (macaco-sagui), Q-03 (Pro, sem créditos de API), Q-04 (créditos sob demanda), Q-06 (Google + e-mail e senha), Q-07 (sem perguntar idade), Q-08 (GPL-3.0-or-later), Q-12 (fica no OneDrive, sync desativado), Q-05 (stack web + Capacitor aprovada).
@@ -84,6 +91,15 @@ Legenda: ⏳ não iniciada · 🚧 em andamento · 🔎 em revisão (portão) ·
 | 5 | Escopo grande para um dev solo | Alto | Fases pequenas, portões, backlog disciplinado, marcos M1–M4 | `fases/README.md` |
 
 ## Evidências da última sessão
+- **Sessão 05 (F01) — visual Claymorphism escolar (ADR-0013), a pedido do dono:**
+  - Conflito resolvido com o dono: o pedido citava "público infantil e juvenil", mas a ADR-0010 mantém os Termos 18+. Decisão: **só o visual fica lúdico**; o público não muda. Intensidade: clay em cards, botões e pontos de atenção; navegação, texto e campos calmos.
+  - Tokens: neutros quentes (papel), tons `sun-100`/`mint-100`/`coral-100`, raios 28/16 px, sombras `shadow-clay`, `shadow-clay-sm` e `shadow-clay-pressed` (claro e escuro), classe `clay-press`.
+  - Componentes novos em `app/src/ui/clay/`: `ClayIcon` (6 ícones SVG com volume), `ClayMedia` (vaga para imagem 3D em `app/public/clay/`, com volta para o SVG) e `Callout` (`tip`, `secure`, `achievement`, `pending`). `Card` ganhou `icon`; `Button`, `Dialog`, `Toast` e aviso de nova versão ganharam profundidade clay.
+  - Telas: Início (card herói + 2 pontos de atenção; título sem saudação), Configurações (cards com ícone), 404 (card com o sagui), galeria (pontos de atenção + ícones clay). Sagui 2D redesenhado como massinha, seguindo `design/imagem mascote esperado.png`.
+  - `pnpm lint` ✅ · `pnpm typecheck` ✅ · `pnpm test` ✅ **255 testes** (7 pares de contraste novos, todos ≥ 4,5:1 nos dois temas) · `pnpm build` ✅ (JS 405,3 KB / **128,5 KB gzip**; CSS 28,7 KB / 6,6 KB gzip).
+  - Navegador (painel do Claude, `vite` local): Início, Configurações e galeria conferidos em 800 px e 375 px, nos temas claro e escuro; console sem erros na carga final.
+  - Docs: ADR-0013; `design/identidade-visual-e-marca.md` (paleta, tabela de contraste refeita, seção Claymorphism, convenção de imagens 3D); `design/ux-telas-e-acessibilidade.md` (padrão visual das telas, Início).
+  - Nada commitado.
 - **Sessão 04 (F01) — publicação e portão:**
   - Push da branch e [PR #1](https://github.com/daniel053/PapeAI/pull/1). Primeira CI: só o `CodeQL` falhou, com 2 alertas (regex de `<script>` sensível a maiúsculas em teste; remoção incompleta de comentários no gerador de ícones). Corrigidos em `ff00bfb`. Depois: todos os checks verdes, 241 testes.
   - GitHub (autorizado pelo dono): environment `production` liberado só para a `main`; ruleset `main-protection` ativo (PR obrigatório, 9 checks obrigatórios com branch atualizada, sem force push e sem exclusão). Não aplicados por escolha do dono: só squash, apagar branch após merge, Dependabot security updates.
@@ -120,6 +136,7 @@ Legenda: ⏳ não iniciada · 🚧 em andamento · 🔎 em revisão (portão) ·
 | # | Data | Fase | Resumo |
 |---|---|---|---|
 | 01 | 2026-11-26 | F00 | Documentação de planejamento criada a partir da ideia original; perguntas e ADRs propostas. |
+| 05 | 2026-12-03 | F01 | Visual Claymorphism escolar (ADR-0013): tokens clay, `ClayIcon`/`ClayMedia`/`Callout`, telas e sagui redesenhados, docs. 255 testes verdes. Sem commit. |
 | 04 | 2026-11-28 | F01 | Push e PR #1; alertas do CodeQL corrigidos; `main` protegida; Cloudflare configurada pelo dono; merge e primeiro deploy de produção; cabeçalhos verificados em produção; relatório do portão. |
 | 03 | 2026-11-26 | F01 | Esqueleto local (workspace pnpm, React 19 + Vite 8 + TS 6, Tailwind 4, i18n, `core/net`, lint de segurança) + 4 agentes: PWA, cabeçalhos/CSP/robots/security.txt, CI/Dependabot/CodeQL/deploy Cloudflare (arquivos), design system nativo com tema escuro (ADR-0012). 241 testes verdes. Commit na branch `fase-01/esqueleto-web`, sem push. |
 | 02 | 2026-11-26 | F00 | Ambiente (Node 26, pnpm, gh) instalado; todas as perguntas bloqueantes respondidas; ADRs 0001–0006 e 0009–0011 aceitas (0007 e 0008 seguem propostas até F07/F04); LICENSE (GPL-3.0), .gitignore, .gitattributes, .editorconfig criados. |

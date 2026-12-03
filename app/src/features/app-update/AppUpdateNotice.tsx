@@ -18,7 +18,7 @@ export function AppUpdateNotice() {
       <div
         className={
           visible
-            ? 'pointer-events-auto flex w-full max-w-md flex-col gap-3 rounded-card border border-line-200 bg-surface-0 p-4 shadow-lg sm:flex-row sm:items-center'
+            ? 'pointer-events-auto flex w-full max-w-md flex-col gap-3 rounded-card bg-surface-1 p-4 shadow-clay sm:flex-row sm:items-center'
             : 'contents'
         }
       >

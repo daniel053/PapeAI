@@ -1,7 +1,12 @@
 /* Design tokens (docs/design/identidade-visual-e-marca.md).
-   Tailwind turns each --color-* / --font-* / --radius-* token into utilities,
-   e.g. bg-primary-600, font-display, rounded-card. Utilities read the
-   variables at runtime, so the dark theme only has to redefine them.
+   Tailwind turns each --color-* / --font-* / --radius-* / --shadow-* token
+   into utilities, e.g. bg-primary-600, font-display, rounded-card,
+   shadow-clay. Utilities read the variables at runtime, so the dark theme
+   only has to redefine them.
+
+   Visual language: Claymorphism kids/teen (ADR-0013). Clay depth lives on
+   cards, primary buttons and attention points; navigation, text and form
+   fields stay calm.
 
    Token names describe a role, not a fixed hue: in the dark theme
    `ink-900` (main text) becomes light and `surface-0` (page) becomes dark.
@@ -28,21 +33,40 @@
   --color-error-700: #b42318;
   --color-error-800: #8f1c13; /* hover of danger buttons */
 
-  /* Neutrals */
-  --color-ink-900: #0f172a; /* main text */
-  --color-ink-600: #475569; /* secondary text */
-  --color-line-200: #e2e8f0; /* dividers, decorative borders */
-  --color-line-500: #64748b; /* borders of controls (3:1) */
-  --color-surface-0: #ffffff; /* page background */
-  --color-surface-1: #ffffff; /* raised surfaces: cards, dialogs, toasts */
+  /* Neutrals: warm "paper" ramp (school desk, modelling clay), not slate */
+  --color-ink-900: #1f1b16; /* main text */
+  --color-ink-600: #5a5248; /* secondary text */
+  --color-line-200: #e8e1d6; /* dividers, decorative borders */
+  --color-line-500: #7a7064; /* borders of controls (3:1) */
+  --color-surface-0: #f7f3ec; /* page background (paper) */
+  --color-surface-1: #fffdf9; /* raised clay surfaces: cards, dialogs, toasts */
+
+  /* Soft clay tints of the attention cards (Callout). Text on them: ink-900 / ink-600 */
+  --color-sun-100: #fff1c7; /* tip */
+  --color-mint-100: #dcf3e6; /* achievement, success */
+  --color-coral-100: #ffe3da; /* pending, needs attention */
 
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Nunito Variable', ui-rounded, ui-sans-serif, system-ui, sans-serif;
 
-  --radius-card: 1rem;
-  --radius-control: 0.75rem;
+  /* Very round corners. Nested radius = outer radius - padding. */
+  --radius-card: 1.75rem;
+  --radius-control: 1rem;
 
-  --animate-toast-in: toast-in 200ms ease-out;
+  /* Clay depth: soft outer shadow + inset light on top + inset shade at the
+     bottom. Warm neutral shadows, never coloured glows. Redefined for the
+     dark theme below. */
+  --shadow-clay:
+    0 12px 28px -12px rgb(74 52 30 / 0.22), 0 2px 6px -2px rgb(74 52 30 / 0.1),
+    inset 0 2px 0 rgb(255 255 255 / 0.9), inset 0 -5px 0 rgb(74 52 30 / 0.06);
+  --shadow-clay-sm:
+    0 6px 14px -8px rgb(74 52 30 / 0.4), inset 0 2px 0 rgb(255 255 255 / 0.3),
+    inset 0 -4px 0 rgb(0 0 0 / 0.16);
+  --shadow-clay-pressed: inset 0 3px 6px rgb(0 0 0 / 0.2);
+
+  --ease-clay: cubic-bezier(0.2, 0, 0, 1);
+
+  --animate-toast-in: toast-in 200ms var(--ease-clay);
 
   @keyframes toast-in {
     from {
@@ -60,12 +84,12 @@
   /* Dark theme. The same values appear twice on purpose:
      1. explicit choice  -> <html data-theme="dark"> (set by ThemeProvider);
      2. "system" choice  -> no data-theme attribute, the OS preference decides.
-     Keep both blocks identical (tokens.test.ts enforces it). */
+     Keep both blocks identical (tokens.test.ts enforces it for colours). */
   :root[data-theme='dark'] {
-    --color-primary-50: #1e2a5a;
+    --color-primary-50: #232a52;
     --color-primary-600: #8fa2ff;
     --color-primary-700: #b4c1ff;
-    --color-on-primary: #0f172a;
+    --color-on-primary: #1a1714;
     --color-success-600: #4fd18b;
     --color-success-700: #4fd18b;
     --color-warning-600: #f5b83d;
@@ -73,20 +97,30 @@
     --color-error-600: #ff8a80;
     --color-error-700: #ff8a80;
     --color-error-800: #ffb4ab;
-    --color-ink-900: #f1f5f9;
-    --color-ink-600: #94a3b8;
-    --color-line-200: #334155;
-    --color-line-500: #94a3b8;
-    --color-surface-0: #0f172a;
-    --color-surface-1: #1e293b;
+    --color-ink-900: #f5efe6;
+    --color-ink-600: #b3a998;
+    --color-line-200: #3d3830;
+    --color-line-500: #9c9282;
+    --color-surface-0: #1a1714;
+    --color-surface-1: #29251f;
+    --color-sun-100: #3d3320;
+    --color-mint-100: #1f3529;
+    --color-coral-100: #3e2722;
+    --shadow-clay:
+      0 14px 30px -12px rgb(0 0 0 / 0.6), inset 0 2px 0 rgb(255 255 255 / 0.05),
+      inset 0 -5px 0 rgb(0 0 0 / 0.28);
+    --shadow-clay-sm:
+      0 6px 14px -8px rgb(0 0 0 / 0.6), inset 0 2px 0 rgb(255 255 255 / 0.3),
+      inset 0 -4px 0 rgb(0 0 0 / 0.22);
+    --shadow-clay-pressed: inset 0 3px 6px rgb(0 0 0 / 0.35);
   }
 
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme='light']) {
-      --color-primary-50: #1e2a5a;
+      --color-primary-50: #232a52;
       --color-primary-600: #8fa2ff;
       --color-primary-700: #b4c1ff;
-      --color-on-primary: #0f172a;
+      --color-on-primary: #1a1714;
       --color-success-600: #4fd18b;
       --color-success-700: #4fd18b;
       --color-warning-600: #f5b83d;
@@ -94,12 +128,22 @@
       --color-error-600: #ff8a80;
       --color-error-700: #ff8a80;
       --color-error-800: #ffb4ab;
-      --color-ink-900: #f1f5f9;
-      --color-ink-600: #94a3b8;
-      --color-line-200: #334155;
-      --color-line-500: #94a3b8;
-      --color-surface-0: #0f172a;
-      --color-surface-1: #1e293b;
+      --color-ink-900: #f5efe6;
+      --color-ink-600: #b3a998;
+      --color-line-200: #3d3830;
+      --color-line-500: #9c9282;
+      --color-surface-0: #1a1714;
+      --color-surface-1: #29251f;
+      --color-sun-100: #3d3320;
+      --color-mint-100: #1f3529;
+      --color-coral-100: #3e2722;
+      --shadow-clay:
+        0 14px 30px -12px rgb(0 0 0 / 0.6), inset 0 2px 0 rgb(255 255 255 / 0.05),
+        inset 0 -5px 0 rgb(0 0 0 / 0.28);
+      --shadow-clay-sm:
+        0 6px 14px -8px rgb(0 0 0 / 0.6), inset 0 2px 0 rgb(255 255 255 / 0.3),
+        inset 0 -4px 0 rgb(0 0 0 / 0.22);
+      --shadow-clay-pressed: inset 0 3px 6px rgb(0 0 0 / 0.35);
     }
   }
 
@@ -137,5 +181,19 @@
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
     }
+  }
+}
+
+@layer components {
+  /* Pressable clay: lifts a little on hover, sinks on press. Only transform
+     and box-shadow move (no layout properties). */
+  .clay-press {
+    transition-property: transform, box-shadow, background-color, color;
+    transition-duration: 150ms;
+    transition-timing-function: var(--ease-clay);
+  }
+  .clay-press:active:not(:disabled, [aria-disabled='true']) {
+    transform: translateY(2px);
+    box-shadow: var(--shadow-clay-pressed);
   }
 }

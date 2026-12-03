@@ -16,14 +16,16 @@
     "placeholderLabel": "Mascote do PapeAI, um sagui (rascunho 2D)"
   },
   "home": {
-    "title": "Oi! Que bom ter você aqui.",
+    "title": "Inglês para o que você quer fazer",
     "intro": "Estamos construindo o PapeAI: um tutor de inglês que conversa com você, escuta palavra por palavra e monta a trilha para o que você quer fazer.",
-    "keyPromise": "Sua chave de API fica só no seu aparelho — e o código aberto mostra isso.",
-    "status": "Versão em construção. Ainda não há lições."
+    "keyTitle": "Sua chave fica no seu aparelho",
+    "keyBody": "Ela vai direto para o provedor da IA, e o código aberto mostra isso.",
+    "statusTitle": "Versão em construção",
+    "statusBody": "Ainda não há lições. Elas chegam nas próximas fases."
   },
   "notFound": {
     "title": "Página não encontrada",
-    "body": "Este endereço não existe no PapeAI.",
+    "body": "Este endereço não existe no PapeAI. O sagui procurou por tudo.",
     "back": "Voltar ao início"
   },
   "nav": {
@@ -83,7 +85,7 @@
     "showSuccess": "Mostrar sucesso",
     "showError": "Mostrar erro",
     "infoMessage": "Dica: você pode mudar o tema nas Configurações.",
-    "successMessage": "Pronto! Sua escolha foi salva.",
+    "successMessage": "Pronto, sua escolha foi salva.",
     "errorMessage": "Não consegui salvar. Sua conexão caiu? Tente de novo.",
     "switch": "Alternador",
     "switchLabel": "Legendas",
@@ -96,7 +98,17 @@
     "tabTodayBody": "Hoje você conversou 5 minutos.",
     "tabWeekBody": "Nesta semana foram 3 dias de prática.",
     "tabMonthBody": "Neste mês você aprendeu 42 palavras novas.",
-    "radio": "Escolha única"
+    "radio": "Escolha única",
+    "callouts": "Pontos de atenção",
+    "clayIcons": "Ícones clay",
+    "tipTitle": "Dica do dia",
+    "tipBody": "Fale em voz alta, mesmo errando. É assim que a pronúncia melhora.",
+    "achievementTitle": "3 dias seguidos",
+    "achievementBody": "Constância é o superpoder do idioma.",
+    "pendingTitle": "Lição pela metade",
+    "pendingBody": "Faltam 2 atividades para terminar.",
+    "secureTitle": "Sua chave fica no seu aparelho",
+    "secureBody": "Ela vai direto para o provedor da IA."
   },
   "appUpdate": {
     "message": "Uma nova versão do PapeAI está disponível.",

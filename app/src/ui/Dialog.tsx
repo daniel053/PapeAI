@@ -74,15 +74,15 @@ export function Dialog({
       onClose={handleClose}
       onClick={handleClick}
       className={cx(
-        'm-auto w-[calc(100%-2rem)] max-w-lg rounded-card border border-line-200 p-0',
-        'max-h-[calc(100dvh-2rem)] bg-surface-1 text-ink-900 shadow-xl',
+        'm-auto w-[calc(100%-2rem)] max-w-lg rounded-card p-0',
+        'max-h-[calc(100dvh-2rem)] bg-surface-1 text-ink-900 shadow-clay',
         'backdrop:bg-black/60',
       )}
     >
       <div className="flex flex-col gap-4 p-5 sm:p-6">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <h2 id={titleId} className="font-display text-xl font-bold">
+            <h2 id={titleId} className="font-display text-xl font-semibold">
               {title}
             </h2>
             {description && (
