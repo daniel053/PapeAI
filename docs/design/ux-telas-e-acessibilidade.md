@@ -76,6 +76,16 @@ Site institucional (indexável)          App (app.<dominio>, nunca indexado)
 - "Pular para o conteúdo" continua como primeiro item do Tab.
 - Avisos (toasts) aparecem acima da barra inferior no celular.
 
+## Padrão visual das telas (ADR-0013)
+- **Cards em vez de texto solto:** cada bloco de informação fica num `Card` clay, que pode ter um ícone clay ao lado do título. A tela fica fácil de percorrer com o olho.
+- **Um momento por tela:** um elemento rico (no Início, o sagui em massinha sobre um disco azul). O resto fica calmo.
+- **Pontos de atenção em `Callout`:** avisos importantes, pendências, dicas e conquistas aparecem num card colorido suave com ícone clay (`tip`, `secure`, `achievement`, `pending`; detalhes em `identidade-visual-e-marca.md`). No máximo 2 ou 3 por tela.
+- **Estado vazio:** usar um ícone clay grande + explicação + próxima ação (tabela "Estados obrigatórios" acima).
+- **Acessibilidade:** ícones e ilustrações clay são decorativos (`aria-hidden`), e o texto carrega o sentido. O contraste de todo texto sobre os tons dos cards é conferido por teste. O afundar do botão some com `prefers-reduced-motion`.
+
+## Início (F01)
+Rota `/`. Um card herói com o sagui clay, o título "Inglês para o que você quer fazer" e a frase do que o PapeAI faz (no celular empilhados; a partir de 640 px, sagui à esquerda e texto à direita). Abaixo, dois pontos de atenção: `secure` ("Sua chave fica no seu aparelho") e `pending` ("Versão em construção").
+
 ## Configurações (F01)
 Rota `/configuracoes`. Por enquanto: **Idioma** (mesmos botões da barra superior) e **Aparência** (Igual ao aparelho · Claro · Escuro), com uma frase dizendo qual tema está ativo agora. Os outros itens do mapa de telas entram nas fases deles.
 

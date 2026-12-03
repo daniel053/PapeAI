@@ -30,15 +30,19 @@ export function SettingsPage() {
   return (
     <div className="flex flex-col gap-6">
       <header>
-        <h1 className="font-display text-3xl font-extrabold text-ink-900">{t('settings.title')}</h1>
+        <h1 className="font-display text-3xl font-semibold text-ink-900">{t('settings.title')}</h1>
         <p className="mt-2 text-ink-600">{t('settings.intro')}</p>
       </header>
 
-      <Card title={t('settings.languageTitle')} description={t('settings.languageDescription')}>
+      <Card
+        icon="chat"
+        title={t('settings.languageTitle')}
+        description={t('settings.languageDescription')}
+      >
         <LanguageSwitcher />
       </Card>
 
-      <Card title={t('settings.themeTitle')}>
+      <Card icon="palette" title={t('settings.themeTitle')}>
         <RadioGroup
           legend={t('settings.themeLegend')}
           name="theme"

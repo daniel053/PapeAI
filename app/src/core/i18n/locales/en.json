@@ -16,14 +16,16 @@
     "placeholderLabel": "PapeAI mascot, a marmoset (2D draft)"
   },
   "home": {
-    "title": "Hi! Great to have you here.",
+    "title": "English for what you want to do",
     "intro": "We are building PapeAI: an English tutor that talks with you, listens word by word and builds a path toward what you want to do.",
-    "keyPromise": "Your API key stays on your device only — and the open source code shows it.",
-    "status": "Work in progress. There are no lessons yet."
+    "keyTitle": "Your key stays on your device",
+    "keyBody": "It goes straight to the AI provider, and the open source code shows it.",
+    "statusTitle": "Work in progress",
+    "statusBody": "There are no lessons yet. They arrive in the next phases."
   },
   "notFound": {
     "title": "Page not found",
-    "body": "This address does not exist in PapeAI.",
+    "body": "This address does not exist in PapeAI. The marmoset looked everywhere.",
     "back": "Back to home"
   },
   "nav": {
@@ -83,7 +85,7 @@
     "showSuccess": "Show success",
     "showError": "Show error",
     "infoMessage": "Tip: you can change the theme in Settings.",
-    "successMessage": "Done! Your choice was saved.",
+    "successMessage": "Done, your choice was saved.",
     "errorMessage": "I could not save. Did your connection drop? Try again.",
     "switch": "Switch",
     "switchLabel": "Captions",
@@ -96,7 +98,17 @@
     "tabTodayBody": "Today you talked for 5 minutes.",
     "tabWeekBody": "This week you practised on 3 days.",
     "tabMonthBody": "This month you learned 42 new words.",
-    "radio": "Single choice"
+    "radio": "Single choice",
+    "callouts": "Attention points",
+    "clayIcons": "Clay icons",
+    "tipTitle": "Tip of the day",
+    "tipBody": "Speak out loud, even with mistakes. That is how pronunciation improves.",
+    "achievementTitle": "3 days in a row",
+    "achievementBody": "Consistency is the superpower of language learning.",
+    "pendingTitle": "Lesson half done",
+    "pendingBody": "2 activities left to finish.",
+    "secureTitle": "Your key stays on your device",
+    "secureBody": "It goes straight to the AI provider."
   },
   "appUpdate": {
     "message": "A new version of PapeAI is available.",

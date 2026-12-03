@@ -6,10 +6,11 @@ export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 const VARIANTS: Record<ButtonVariant, string> = {
-  primary: 'bg-primary-600 text-on-primary hover:bg-primary-700',
-  secondary: 'border-2 border-primary-600 bg-surface-1 text-primary-600 hover:bg-primary-50',
+  // Filled buttons are clay: they look pressable and sink on press (clay-press).
+  primary: 'bg-primary-600 text-on-primary shadow-clay-sm hover:bg-primary-700',
+  secondary: 'bg-surface-1 text-primary-600 shadow-clay hover:bg-primary-50',
   ghost: 'text-primary-600 hover:bg-primary-50',
-  danger: 'bg-error-700 text-on-primary hover:bg-error-800',
+  danger: 'bg-error-700 text-on-primary shadow-clay-sm hover:bg-error-800',
 };
 
 // Every size keeps a touch target of at least 44px (min-h-11).
@@ -35,7 +36,7 @@ export function buttonClassName({
 }: ButtonStyleOptions = {}): string {
   return cx(
     'inline-flex min-w-11 items-center justify-center rounded-full font-semibold',
-    'transition-colors duration-150 select-none',
+    'clay-press select-none',
     'disabled:cursor-not-allowed disabled:opacity-60',
     'aria-[disabled=true]:cursor-not-allowed aria-[disabled=true]:opacity-60',
     VARIANTS[variant],

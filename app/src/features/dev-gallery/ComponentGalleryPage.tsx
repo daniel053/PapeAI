@@ -5,6 +5,9 @@ import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   Button,
+  Callout,
+  ClayIcon,
+  type ClayIconName,
   Card,
   Dialog,
   DeviceIcon,
@@ -19,10 +22,12 @@ import {
   type ThemePreference,
 } from '../../ui';
 
+const CLAY_ICONS: readonly ClayIconName[] = ['bulb', 'lock', 'star', 'clock', 'chat', 'palette'];
+
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="flex flex-col gap-3">
-      <h2 className="font-display text-2xl font-bold text-ink-900">{title}</h2>
+      <h2 className="font-display text-2xl font-semibold text-ink-900">{title}</h2>
       {children}
     </section>
   );
@@ -44,7 +49,7 @@ export function ComponentGalleryPage() {
   return (
     <div className="flex flex-col gap-10">
       <header>
-        <h1 className="font-display text-3xl font-extrabold text-ink-900">{t('gallery.title')}</h1>
+        <h1 className="font-display text-3xl font-semibold text-ink-900">{t('gallery.title')}</h1>
         <p className="mt-2 text-ink-600">{t('gallery.intro')}</p>
       </header>
 
@@ -76,9 +81,40 @@ export function ComponentGalleryPage() {
       </Section>
 
       <Section title={t('gallery.card')}>
-        <Card title={t('gallery.cardTitle')} headingLevel={3}>
+        <Card icon="star" title={t('gallery.cardTitle')} headingLevel={3}>
           <p className="text-ink-600">{t('gallery.cardBody')}</p>
         </Card>
+      </Section>
+
+      <Section title={t('gallery.callouts')}>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Callout tone="tip" title={t('gallery.tipTitle')}>
+            {t('gallery.tipBody')}
+          </Callout>
+          <Callout tone="secure" title={t('gallery.secureTitle')}>
+            {t('gallery.secureBody')}
+          </Callout>
+          <Callout tone="achievement" title={t('gallery.achievementTitle')}>
+            {t('gallery.achievementBody')}
+          </Callout>
+          <Callout tone="pending" title={t('gallery.pendingTitle')}>
+            {t('gallery.pendingBody')}
+          </Callout>
+        </div>
+      </Section>
+
+      <Section title={t('gallery.clayIcons')}>
+        <div className="flex flex-wrap gap-4">
+          {CLAY_ICONS.map((name) => (
+            <div
+              key={name}
+              className="flex flex-col items-center gap-2 rounded-card bg-surface-1 p-4 shadow-clay"
+            >
+              <ClayIcon name={name} className="size-16" />
+              <code className="font-mono text-sm text-ink-600">{name}</code>
+            </div>
+          ))}
+        </div>
       </Section>
 
       <Section title={t('gallery.dialog')}>
